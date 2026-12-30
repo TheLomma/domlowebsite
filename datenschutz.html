@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datenschutz – Dominik Lohmar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef4f8;
+      --text: #243746;
+      --muted: #5c7487;
+      --accent: #4f7da0;
+      --card: #ffffff;
+    }
+    body.dark-mode {
+      --bg: #0f1921;
+      --text: #eef5f9;
+      --muted: #a9bfcd;
+      --accent: #8ab4cf;
+      --card: #151f28;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    h1 { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; margin-bottom: 0.5rem; }
+    h2 { font-family: 'Montserrat', sans-serif; font-size: 1.15rem; margin: 1.8rem 0 0.5rem; color: var(--accent); }
+    p { margin-bottom: 0.8rem; }
+    a { color: var(--accent); }
+    .back { display: inline-block; margin-top: 2rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Datenschutzerklärung</h1>
+
+    <h2>Verantwortlicher</h2>
+    <p>
+      Dominik Lohmar<br />
+      Weseler Straße 49<br />
+      40239 Düsseldorf<br />
+      E-Mail: <a href="mailto:lohmar.dominik@gmail.com">lohmar.dominik@gmail.com</a>
+    </p>
+
+    <h2>Allgemeine Hinweise</h2>
+    <p>
+      Der Schutz deiner Daten ist mir wichtig. Diese Website speichert und verarbeitet personenbezogene Daten nur, soweit es für den Betrieb und die Beantwortung von Anfragen notwendig ist.
+    </p>
+
+    <h2>Kontaktformular</h2>
+    <p>
+      Wenn du mir über das Formular eine Anfrage schickst, werden die von dir eingegebenen Daten (Name, E-Mail, Telefon, Nachricht) ausschließlich zur Bearbeitung deiner Anfrage verwendet und nicht an Dritte weitergegeben.
+    </p>
+
+    <h2>Server-Logfiles</h2>
+    <p>
+      Beim Besuch der Website werden automatisch technische Daten (z. B. IP-Adresse, Browser, Zeitpunkt) vom Hosting-Anbieter gespeichert. Diese dienen der Sicherheit und Stabilität und werden nach kurzer Zeit gelöscht.
+    </p>
+
+    <h2>Cookies</h2>
+    <p>
+      Diese Website verwendet derzeit keine Tracking- oder Analyse-Cookies. Es werden nur technisch notwendige Cookies gesetzt, falls überhaupt welche anfallen (z. B. für den Hell-/Dunkel-Modus lokal im Browser).
+    </p>
+
+    <h2>Deine Rechte</h2>
+    <p>
+      Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner Daten. Bei Fragen wende dich einfach an die oben genannte E-Mail-Adresse.
+    </p>
+
+    <a class="back" href="index.html">← Zurück zur Startseite</a>
+  </div>
+
+  <script>
+    if (localStorage.getItem('dl-theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+</body>
+</html>
