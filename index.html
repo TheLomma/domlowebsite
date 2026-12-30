@@ -887,24 +887,25 @@
 
   <div class="mobile-menu" id="mobileMenu">
     <div class="mobile-menu-inner">
+      <div style="text-align:center; margin-bottom:1.5rem;">
+        <img src="./logo.png" alt="Dominik Lohmar" style="height:42px; width:auto; filter: brightness(0) saturate(100%) invert(18%) sepia(30%) saturate(1500%) hue-rotate(170deg) brightness(90%);">
+      </div>
       <a href="#about" onclick="closeMenu()">Über mich</a>
       <a href="#angebote" onclick="closeMenu()">Programm</a>
       <a href="#ablauf" onclick="closeMenu()">Ablauf</a>
       <a href="#galerie" onclick="closeMenu()">Galerie</a>
-      <a href="#faq" onclick="closeMenu()">FAQ</a>
       <a href="#kontakt" onclick="closeMenu()">Kontakt</a>
     </div>
   </div>
 
   <nav id="navbar">
-    <a href="#hero" class="nav-logo"><img src="./logo.png" alt="Dominik Lohmar" style="height: 36px; width: auto;"></a>
+    <a href="#hero" class="nav-logo"><img id="navLogo" src="./logo.png" alt="Dominik Lohmar" style="height: 48px; width: auto;"></a>
 
     <ul class="nav-links">
       <li><a href="#about">Über mich</a></li>
       <li><a href="#angebote">Programm</a></li>
       <li><a href="#ablauf">Ablauf</a></li>
       <li><a href="#galerie">Galerie</a></li>
-      <li><a href="#faq">FAQ</a></li>
     </ul>
 
     <div class="nav-right">
@@ -1078,63 +1079,17 @@
       Ein paar Eindrücke aus Auftritten. Mehr findest du auf <a href="https://www.instagram.com/datlomma" target="_blank" rel="noopener">Instagram</a>.
     </p>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.2rem;">
-      <img src="./buehne-ball.jpg" alt="Bühnenshow" style="width:100%; height:220px; object-fit:cover; border-radius:12px;">
-      <img src="./tisch-karte.jpg" alt="Close-Up am Tisch" style="width:100%; height:220px; object-fit:cover; border-radius:12px;">
-      <img src="./buehne-glas.jpg" alt="Bühnenshow mit Glas" style="width:100%; height:220px; object-fit:cover; border-radius:12px;">
-      <img src="./interaktion.jpg" alt="Interaktion mit Publikum" style="width:100%; height:220px; object-fit:cover; border-radius:12px;">
-      <img src="./buehne-tuch.jpg" alt="Auftritt" style="width:100%; height:220px; object-fit:cover; border-radius:12px;">
-      <img src="./profil-karten.jpg" alt="Close-Up" style="width:100%; height:220px; object-fit:cover; border-radius:12px;">
+    <div style="text-align:center; margin: 1.5rem 0 2rem;">
+      <img src="https://www.magicwebfx.com/u/image.php?user=datlomma" class="mwfx" alt="Aktuelles Bild" style="max-width:100%; height:auto; border-radius:12px; max-height:420px; object-fit:cover; cursor:pointer;" onclick="openLightbox(this.src)">
     </div>
-  </section>
 
-  <section id="faq">
-    <p class="section-eyebrow">FAQ</p>
-    <h2 class="section-title">Häufige Fragen kurz beantwortet</h2>
-    <p class="section-sub">
-      Die wichtigsten Fragen kurz und klar beantwortet.
-    </p>
-
-    <div class="faq-list">
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>Für welche Events ist das Programm geeignet?</span>
-          <div class="faq-icon">+</div>
-        </button>
-        <div class="faq-answer">
-          <p>Für Firmenfeiern, Hochzeiten und private Anlässe. Je nach Rahmen passt Close-Up, eine Parlour-Show oder eine größere Bühnenshow.</p>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>Wie weit reisen Sie an?</span>
-          <div class="faq-icon">+</div>
-        </button>
-        <div class="faq-answer">
-          <p>Ich bin bundesweit unterwegs. Die genaue Planung hängt von Ort, Datum und Format ab.</p>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>Was wird vor Ort benötigt?</span>
-          <div class="faq-icon">+</div>
-        </button>
-        <div class="faq-answer">
-          <p>Bei Close-Up meist fast nichts – oft reicht ein freier Tisch. Bei Showformaten braucht es in der Regel nur einen passenden freien Bereich. Alles Weitere klären wir vorher unkompliziert.</p>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          <span>Braucht ihr Technik oder Strom?</span>
-          <div class="faq-icon">+</div>
-        </button>
-        <div class="faq-answer">
-          <p>Bei Close-Up meist nicht. Bei Showformaten reicht in der Regel eine normale Steckdose. Alles Weitere klären wir vorher.</p>
-        </div>
-      </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.2rem;">
+      <img src="./buehne-ball.jpg" alt="Bühnenshow" style="width:100%; height:220px; object-fit:cover; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
+      <img src="./tisch-karte.jpg" alt="Close-Up am Tisch" style="width:100%; height:220px; object-fit:cover; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
+      <img src="./buehne-glas.jpg" alt="Bühnenshow mit Glas" style="width:100%; height:220px; object-fit:cover; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
+      <img src="./interaktion.jpg" alt="Interaktion mit Publikum" style="width:100%; height:220px; object-fit:cover; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
+      <img src="./buehne-tuch.jpg" alt="Auftritt" style="width:100%; height:220px; object-fit:cover; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
+      <img src="./profil-karten.jpg" alt="Close-Up" style="width:100%; height:220px; object-fit:cover; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
     </div>
   </section>
 
@@ -1215,7 +1170,7 @@
 
   <footer>
     <div class="footer-logo"><img src="./logo.png" alt="Dominik Lohmar" style="height: 28px; width: auto; filter: brightness(0) invert(1);"></div>
-    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf & bundesweit <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V1.4</span></p>
+    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf & bundesweit <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V1.6</span></p>
     <div class="footer-links">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
@@ -1227,8 +1182,8 @@
   <div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:300;align-items:center;justify-content:center;padding:1rem;">
     <div style="background:var(--bg-soft);border:1px solid var(--line);border-radius:24px;padding:2rem;text-align:center;max-width:420px;width:100%;box-shadow:var(--shadow);">
       <div style="font-size:2rem;margin-bottom:0.8rem;">Danke</div>
-      <h3 style="font-family:'Playfair Display',serif;font-size:1.7rem;margin-bottom:0.8rem;">Vielen Dank</h3>
-      <p style="color:var(--muted);line-height:1.7;margin-bottom:1.4rem;">Die Anfrage wurde übermittelt. Dominik Lohmar meldet sich persönlich zurück.</p>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.7rem;margin-bottom:0.8rem;">Anfrage gesendet</h3>
+      <p style="color:var(--muted);line-height:1.7;margin-bottom:1.4rem;">Dein Mailprogramm sollte sich geöffnet haben. Falls nicht, schreib einfach direkt an lohmar.dominik@gmail.com. Ich melde mich persönlich zurück.</p>
       <button onclick="document.getElementById('modal').style.display='none'" class="btn-primary" style="border:none;cursor:pointer;">Schließen</button>
     </div>
   </div>
@@ -1240,6 +1195,13 @@
 
     function updateThemeIcon() {
       themeToggle.textContent = body.classList.contains('dark-mode') ? '☀️' : '🌙';
+      const logo = document.getElementById('navLogo');
+      const mobileLogo = document.querySelector('.mobile-menu-inner img');
+      const filter = body.classList.contains('dark-mode')
+        ? 'brightness(0) invert(1)'
+        : 'brightness(0) saturate(100%) invert(18%) sepia(30%) saturate(1500%) hue-rotate(170deg) brightness(90%)';
+      if (logo) logo.style.filter = filter;
+      if (mobileLogo) mobileLogo.style.filter = filter;
     }
 
     if (savedTheme === 'dark') {
@@ -1352,5 +1314,31 @@
       }
     })();
   </script>
+  <div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:9999; align-items:center; justify-content:center; padding:1rem;" onclick="closeLightbox()">
+    <img id="lightboxImg" style="max-width:92%; max-height:92%; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      const lb = document.getElementById('lightbox');
+      lb.style.display = 'flex';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+  <div id="cookieNotice" style="display:none; position:fixed; bottom:1rem; left:1rem; right:1rem; max-width:520px; margin:0 auto; background:var(--bg-soft); border:1px solid var(--line); border-radius:16px; padding:1rem 1.2rem; box-shadow:var(--shadow); z-index:400; font-size:0.9rem; line-height:1.5;">
+    <p style="margin:0 0 0.8rem 0; color:var(--text);">Diese Seite verwendet derzeit keine Cookies zu Analyse- oder Marketingzwecken. Falls später Tools dazukommen, informieren wir hier.</p>
+    <button onclick="document.getElementById('cookieNotice').style.display='none'; localStorage.setItem('cookie-ok','1');" style="background:var(--accent); color:#fff; border:none; border-radius:8px; padding:0.45rem 1rem; cursor:pointer; font-size:0.85rem;">Verstanden</button>
+  </div>
+
+  <script>
+    if (!localStorage.getItem('cookie-ok')) {
+      setTimeout(() => { document.getElementById('cookieNotice').style.display = 'block'; }, 800);
+    }
+  </script>
+  <script src="https://www.magicwebfx.com/u/mwfx.js"></script>
 </body>
 </html>
