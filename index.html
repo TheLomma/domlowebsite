@@ -1159,9 +1159,13 @@
     </div>
   </section>
 
+  <section style="padding: 2rem 1.5rem 1rem; text-align: center;">
+    <img src="https://www.magicwebfx.com/u/image.php?user=datlomma" class="mwfx" alt="Aktuelles Bild" style="max-width:100%; height:auto; border-radius:12px; max-height:480px; object-fit:cover; cursor:pointer;" onclick="openLightbox(this.src)">
+  </section>
+
   <footer>
     <div class="footer-logo"><img src="./logo.png" alt="Dominik Lohmar" style="height: 28px; width: auto; filter: brightness(0) invert(1);"></div>
-    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V2.0</span></p>
+    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V2.1</span></p>
     <div class="footer-links">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
@@ -1318,16 +1322,6 @@
       document.getElementById('lightbox').style.display = 'none';
     }
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
-  </script>
-  <div id="cookieNotice" style="display:none; position:fixed; bottom:1rem; left:1rem; right:1rem; max-width:520px; margin:0 auto; background:var(--bg-soft); border:1px solid var(--line); border-radius:16px; padding:1rem 1.2rem; box-shadow:var(--shadow); z-index:400; font-size:0.9rem; line-height:1.5;">
-    <p style="margin:0 0 0.8rem 0; color:var(--text);">Diese Seite verwendet derzeit keine Cookies zu Analyse- oder Marketingzwecken. Falls später Tools dazukommen, informieren wir hier.</p>
-    <button onclick="document.getElementById('cookieNotice').style.display='none'; localStorage.setItem('cookie-ok','1');" style="background:var(--accent); color:#fff; border:none; border-radius:8px; padding:0.45rem 1rem; cursor:pointer; font-size:0.85rem;">Verstanden</button>
-  </div>
-
-  <script>
-    if (!localStorage.getItem('cookie-ok')) {
-      setTimeout(() => { document.getElementById('cookieNotice').style.display = 'block'; }, 800);
-    }
   </script>
   <script src="https://www.magicwebfx.com/u/mwfx.js"></script>
 </body>
