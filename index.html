@@ -1075,21 +1075,14 @@
   <section id="galerie">
     <p class="section-eyebrow">Eindrücke</p>
     <h2 class="section-title">Einblicke</h2>
-    <p class="section-sub">
-      Ein paar Eindrücke aus Auftritten. Mehr findest du auf <a href="https://www.instagram.com/datlomma" target="_blank" rel="noopener">Instagram</a>.
-    </p>
-
-    <div style="text-align:center; margin: 1.5rem 0 2rem;">
-      <img src="https://www.magicwebfx.com/u/image.php?user=datlomma" class="mwfx" alt="Aktuelles Bild" style="max-width:100%; height:auto; border-radius:12px; max-height:420px; object-fit:cover; cursor:pointer;" onclick="openLightbox(this.src)">
-    </div>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.2rem;">
-      <img src="./buehne-ball.jpg" alt="Bühnenshow" style="width:100%; height:220px; object-fit:cover; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
-      <img src="./tisch-karte.jpg" alt="Close-Up am Tisch" style="width:100%; height:220px; object-fit:cover; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
-      <img src="./buehne-glas.jpg" alt="Bühnenshow mit Glas" style="width:100%; height:220px; object-fit:cover; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
-      <img src="./interaktion.jpg" alt="Interaktion mit Publikum" style="width:100%; height:220px; object-fit:cover; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
-      <img src="./buehne-tuch.jpg" alt="Auftritt" style="width:100%; height:220px; object-fit:cover; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
-      <img src="./profil-karten.jpg" alt="Close-Up" style="width:100%; height:220px; object-fit:cover; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
+      <img src="./buehne-ball.jpg" alt="Bühnenshow" style="width:100%; height:220px; object-fit:cover; object-position:center 20%; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
+      <img src="./tisch-karte.jpg" alt="Close-Up am Tisch" style="width:100%; height:220px; object-fit:cover; object-position:center 20%; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
+      <img src="./buehne-glas.jpg" alt="Bühnenshow mit Glas" style="width:100%; height:220px; object-fit:cover; object-position:center 20%; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
+      <img src="./interaktion.jpg" alt="Interaktion mit Publikum" style="width:100%; height:220px; object-fit:cover; object-position:center 20%; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
+      <img src="./buehne-tuch.jpg" alt="Auftritt" style="width:100%; height:220px; object-fit:cover; object-position:center 20%; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
+      <img src="./profil-karten.jpg" alt="Close-Up" style="width:100%; height:220px; object-fit:cover; object-position:center 20%; border-radius:12px; cursor:pointer;" onclick="openLightbox(this.src)">
     </div>
   </section>
 
@@ -1168,9 +1161,18 @@
     </div>
   </section>
 
+  <section style="padding: 3rem 1.5rem 2rem; text-align: center;">
+    <button onclick="document.getElementById('mwfxBox').style.display = document.getElementById('mwfxBox').style.display === 'none' ? 'block' : 'none';" style="background:transparent; border:1px solid var(--line); color:var(--text); border-radius:999px; padding:0.6rem 1.4rem; cursor:pointer; font-size:0.95rem;">
+      Aktuelles Bild anzeigen
+    </button>
+    <div id="mwfxBox" style="display:none; margin-top:1.5rem;">
+      <img src="https://www.magicwebfx.com/u/image.php?user=datlomma" class="mwfx" alt="Aktuelles Bild" style="max-width:100%; height:auto; border-radius:12px; max-height:480px; object-fit:cover; cursor:pointer;" onclick="openLightbox(this.src)">
+    </div>
+  </section>
+
   <footer>
     <div class="footer-logo"><img src="./logo.png" alt="Dominik Lohmar" style="height: 28px; width: auto; filter: brightness(0) invert(1);"></div>
-    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf & bundesweit <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V1.6</span></p>
+    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf & bundesweit <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V1.7</span></p>
     <div class="footer-links">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
