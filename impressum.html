@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impressum – Dominik Lohmar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef4f8;
+      --text: #243746;
+      --muted: #5c7487;
+      --accent: #4f7da0;
+      --card: #ffffff;
+    }
+    body.dark-mode {
+      --bg: #0f1921;
+      --text: #eef5f9;
+      --muted: #a9bfcd;
+      --accent: #8ab4cf;
+      --card: #151f28;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.15rem;
+      margin: 1.8rem 0 0.5rem;
+      color: var(--accent);
+    }
+    p, address { margin-bottom: 0.6rem; }
+    a { color: var(--accent); }
+    .back {
+      display: inline-block;
+      margin-top: 2rem;
+      font-weight: 600;
+    }
+    .phone-link { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Impressum</h1>
+    <p>Angaben gemäß § 5 TMG</p>
+
+    <h2>Anbieter</h2>
+    <address>
+      Dominik Lohmar<br />
+      Weseler Straße 49<br />
+      40239 Düsseldorf<br />
+      Deutschland
+    </address>
+
+    <h2>Kontakt</h2>
+    <p>
+      Telefon: <span id="phone-impressum" class="phone-link"></span><br />
+      E-Mail: <a href="mailto:lohmar.dominik@gmail.com">lohmar.dominik@gmail.com</a>
+    </p>
+
+    <h2>Verantwortlich für den Inhalt nach § 55 Abs. 2 MStV</h2>
+    <p>
+      Dominik Lohmar<br />
+      Weseler Straße 49<br />
+      40239 Düsseldorf
+    </p>
+
+    <h2>Umsatzsteuer</h2>
+    <p>Kleinunternehmer gemäß § 19 UStG</p>
+
+    <h2>Haftung für Inhalte</h2>
+    <p>
+      Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. 
+      Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+    </p>
+
+    <h2>Haftung für Links</h2>
+    <p>
+      Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. 
+      Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.
+    </p>
+
+    <a class="back" href="index.html">← Zurück zur Startseite</a>
+  </div>
+
+  <script>
+    if (localStorage.getItem('dl-theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+
+    // Telefonnummer per JavaScript zusammensetzen (Schutz vor einfachen Scrapern)
+    (function() {
+      const parts = ['0173', '298', '20', '90'];
+      const number = parts.join(' ');
+      const tel = '+49' + parts.join('');
+      const el = document.getElementById('phone-impressum');
+      if (el) {
+        el.innerHTML = '<a href="tel:' + tel + '">' + number + '</a>';
+      }
+    })();
+  </script>
+</body>
+</html>
