@@ -982,7 +982,7 @@
     <div class="hero-particles" id="particles"></div>
     <div class="hero-lines"></div>
     <div class="hero-content">
-      <img src="./logo.png" alt="Dominik Lohmar" style="display: block; height: 120px; width: auto; margin: 0 auto 1.6rem; filter: brightness(0) saturate(100%) invert(18%) sepia(30%) saturate(1500%) hue-rotate(170deg) brightness(90%); animation: writeLogo 2.4s ease-out;">
+      <img src="./logo.png" alt="Dominik Lohmar" style="display: block; height: 120px; width: auto; margin: 0 auto 1.6rem; filter: brightness(0) saturate(100%) invert(18%) sepia(30%) saturate(1500%) hue-rotate(170deg) brightness(90%);">
       <p class="hero-sub">
         Magie und Mentalismus für Events, die in Erinnerung bleiben.
       </p>
@@ -1227,12 +1227,9 @@
     </div>
   </section>
 
-  <a href="#kontakt" class="btn-primary floating-cta" id="floatingCta">Anfragen</a>
-
   <footer>
-    <div class="footer-logo" id="footerLogo" style="cursor:pointer;"><img src="./logo.png" alt="Dominik Lohmar" style="height: 28px; width: auto; filter: brightness(0) invert(1);"></div>
-    <p id="magicHint" style="display:none; font-size:0.75rem; opacity:0.7; margin-top:0.4rem;">Manchmal ist das Unmögliche nur eine Frage der Perspektive.</p>
-    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf <span id="footer-phone" style="font-size:0.75rem;opacity:0.7;margin-left:0.5rem;"></span> <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V2.7</span></p>
+    <div class="footer-logo"><img src="./logo.png" alt="Dominik Lohmar" style="height: 28px; width: auto; filter: brightness(0) invert(1);"></div>
+    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf <span id="footer-phone" style="font-size:0.75rem;opacity:0.7;margin-left:0.5rem;"></span> <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V2.8</span></p>
     <div class="footer-links">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
@@ -1294,8 +1291,6 @@
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 24);
-      const floating = document.getElementById('floatingCta');
-      if (floating) floating.classList.toggle('visible', window.scrollY > 400);
     });
 
     const sections = document.querySelectorAll('section[id]');
@@ -1428,20 +1423,6 @@
         if (diff < 0 && idx > 0) openLightbox(imgs[idx - 1].src);
       }
     });
-  </script>
-  <script>
-    let pressTimer;
-    const footerLogo = document.getElementById('footerLogo');
-    if (footerLogo) {
-      footerLogo.addEventListener('mousedown', () => {
-        pressTimer = setTimeout(() => { document.getElementById('magicHint').style.display = 'block'; }, 800);
-      });
-      footerLogo.addEventListener('mouseup', () => clearTimeout(pressTimer));
-      footerLogo.addEventListener('touchstart', () => {
-        pressTimer = setTimeout(() => { document.getElementById('magicHint').style.display = 'block'; }, 800);
-      });
-      footerLogo.addEventListener('touchend', () => clearTimeout(pressTimer));
-    }
   </script>
   <script src="https://www.magicwebfx.com/u/mwfx.js"></script>
 </body>
