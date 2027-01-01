@@ -104,11 +104,7 @@
     }
 
     body {
-      font-family: 'Open Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     ::-webkit-scrollbar { width: 8px; }
@@ -873,13 +869,50 @@
 
     @media (max-width: 768px) {
       .hero-content img {
+      animation: fadeInLogo 1.2s ease-out;
+    }
+
+    @keyframes writeLogo {
+      0% { opacity: 0; clip-path: inset(0 100% 0 0); }
+      100% { opacity: 1; clip-path: inset(0 0 0 0); }
+    }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .angebot-card:nth-child(1) { box-shadow: 0 14px 32px rgba(38,72,96,0.08); }
+    .angebot-card:nth-child(2) { box-shadow: 0 18px 40px rgba(38,72,96,0.12); }
+    .angebot-card:nth-child(3) { box-shadow: 0 12px 28px rgba(38,72,96,0.07); }
+
+    #galerie img {
+      transition: transform 0.4s ease;
+    }
+    #galerie img:hover {
+      transform: scale(1.04);
+    }
+
+    footer {
+      padding: 3.5rem 2rem 2.5rem;
+      border-top: 1px solid var(--line);
+      margin-top: 2rem;
+    }
+
+    .floating-cta {
+      position: fixed;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      z-index: 200;
+      display: none;
+    }
+    .floating-cta.visible { display: block; }
         height: 70px !important;
         max-width: 85vw !important;
       }
       .ablauf-grid {
         grid-template-columns: 1fr !important;
-        gap: 1.5rem;
+        gap: 1.8rem;
       }
+      .angebote-grid { gap: 1.4rem; }
       nav, section, footer { padding-left: 1rem; padding-right: 1rem; }
     }
       nav { padding: 0.9rem 1.2rem; }
@@ -949,7 +982,7 @@
     <div class="hero-particles" id="particles"></div>
     <div class="hero-lines"></div>
     <div class="hero-content">
-      <img src="./logo.png" alt="Dominik Lohmar" style="display: block; height: 120px; width: auto; margin: 0 auto 1.6rem; filter: brightness(0) saturate(100%) invert(18%) sepia(30%) saturate(1500%) hue-rotate(170deg) brightness(90%);">
+      <img src="./logo.png" alt="Dominik Lohmar" style="display: block; height: 120px; width: auto; margin: 0 auto 1.6rem; filter: brightness(0) saturate(100%) invert(18%) sepia(30%) saturate(1500%) hue-rotate(170deg) brightness(90%); animation: writeLogo 2.4s ease-out;">
       <p class="hero-sub">
         Magie und Mentalismus für Events, die in Erinnerung bleiben.
       </p>
@@ -1075,17 +1108,17 @@
 
     <div class="angebote-grid ablauf-grid">
       <div class="angebot-card fade-in">
-        <div style="font-size:0.9rem;color:var(--accent);font-weight:600;margin-bottom:0.4rem;">1</div>
+        <div style="font-size:1.4rem;color:var(--accent);font-weight:700;margin-bottom:0.6rem;">1</div>
         <h3 class="card-title">Anfrage</h3>
         <p class="card-desc">Du schreibst mir kurz, was geplant ist. Ich melde mich dann persönlich und wir schauen, was am besten passt.</p>
       </div>
       <div class="angebot-card fade-in">
-        <div style="font-size:0.9rem;color:var(--accent);font-weight:600;margin-bottom:0.4rem;">2</div>
+        <div style="font-size:1.4rem;color:var(--accent);font-weight:700;margin-bottom:0.6rem;">2</div>
         <h3 class="card-title">Abstimmung</h3>
         <p class="card-desc">Wir klären gemeinsam Format, Zeit und was vor Ort gebraucht wird. Meist reicht ein kurzer Austausch.</p>
       </div>
       <div class="angebot-card fade-in">
-        <div style="font-size:0.9rem;color:var(--accent);font-weight:600;margin-bottom:0.4rem;">3</div>
+        <div style="font-size:1.4rem;color:var(--accent);font-weight:700;margin-bottom:0.6rem;">3</div>
         <h3 class="card-title">Auftritt</h3>
         <p class="card-desc">Ich komme vorbereitet. Die Gäste haben etwas, worüber sie noch Tage später sprechen.</p>
       </div>
@@ -1124,8 +1157,8 @@
           <input type="text" placeholder="Nachname" />
         </div>
         <div class="form-group">
-          <label>E-Mail</label>
-          <input type="email" placeholder="name@beispiel.de" />
+          <label>E-Mail <span style="color:var(--accent);">*</span></label>
+          <input type="email" placeholder="name@beispiel.de" required />
         </div>
         <div class="form-group">
           <label>Wunschdatum (optional)</label>
@@ -1152,8 +1185,8 @@
           </select>
         </div>
         <div class="form-group full">
-          <label>Nachricht</label>
-          <textarea placeholder="Datum, Ort, Gästezahl und kurze Infos zum Event ..."></textarea>
+          <label>Nachricht <span style="color:var(--accent);">*</span></label>
+          <textarea placeholder="Datum, Ort, Gästezahl und kurze Infos zum Event ..." required></textarea>
         </div>
         <div class="form-submit">
           <button type="submit" class="btn-primary">Anfragen</button>
@@ -1169,7 +1202,7 @@
         <div class="contact-item">
           <div class="icon">📞</div>
           <span class="ci-label">Telefon</span>
-          <span class="ci-value" id="phone-contact"></span>
+          <span class="ci-value" id="phone-contact" style="font-size:1.15rem;"></span>
         </div>
         <div class="contact-item">
           <div class="icon">✉️</div>
@@ -1186,7 +1219,7 @@
   </section>
 
   <section style="padding: 4rem 1.5rem 2rem; text-align: center;">
-    <button onclick="document.getElementById('mwfxBox').style.display = document.getElementById('mwfxBox').style.display === 'none' ? 'block' : 'none';" class="btn-primary" style="border:none; cursor:pointer;">
+    <button onclick="document.getElementById('mwfxBox').style.display = document.getElementById('mwfxBox').style.display === 'none' ? 'block' : 'none';" style="background:transparent; border:1px solid var(--line); color:var(--text); border-radius:999px; padding:0.5rem 1.2rem; cursor:pointer; font-size:0.9rem;">
       Vorhersage ansehen
     </button>
     <div id="mwfxBox" style="display:none; margin-top:1.5rem;">
@@ -1194,9 +1227,12 @@
     </div>
   </section>
 
+  <a href="#kontakt" class="btn-primary floating-cta" id="floatingCta">Anfragen</a>
+
   <footer>
-    <div class="footer-logo"><img src="./logo.png" alt="Dominik Lohmar" style="height: 28px; width: auto; filter: brightness(0) invert(1);"></div>
-    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf <span id="footer-phone" style="font-size:0.75rem;opacity:0.7;margin-left:0.5rem;"></span> <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V2.5</span></p>
+    <div class="footer-logo" id="footerLogo" style="cursor:pointer;"><img src="./logo.png" alt="Dominik Lohmar" style="height: 28px; width: auto; filter: brightness(0) invert(1);"></div>
+    <p id="magicHint" style="display:none; font-size:0.75rem; opacity:0.7; margin-top:0.4rem;">Manchmal ist das Unmögliche nur eine Frage der Perspektive.</p>
+    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf <span id="footer-phone" style="font-size:0.75rem;opacity:0.7;margin-left:0.5rem;"></span> <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V2.7</span></p>
     <div class="footer-links">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
@@ -1258,6 +1294,21 @@
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 24);
+      const floating = document.getElementById('floatingCta');
+      if (floating) floating.classList.toggle('visible', window.scrollY > 400);
+    });
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 100;
+        if (window.scrollY >= top) current = section.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.style.color = link.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+      });
     });
 
     const hamburger = document.getElementById('hamburger');
@@ -1327,7 +1378,9 @@
         'Nachricht:\n' + (form.querySelector('textarea')?.value || '')
       );
       window.location.href = 'mailto:lohmar.dominik@gmail.com?subject=' + subject + '&body=' + body;
-      document.getElementById('modal').style.display = 'flex';
+      const btn = form.querySelector('button[type="submit"]');
+      if (btn) { btn.textContent = 'Sende...'; btn.disabled = true; }
+      setTimeout(() => { document.getElementById('modal').style.display = 'flex'; }, 400);
     }
 
     // Telefonnummer per JavaScript zusammensetzen (Schutz vor einfachen Scrapern)
@@ -1345,7 +1398,7 @@
       }
     })();
   </script>
-  <div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:9999; align-items:center; justify-content:center; padding:1rem;" onclick="closeLightbox()">
+  <div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:9999; align-items:center; justify-content:center; padding:1rem; opacity:0; transition: opacity 0.3s ease;" onclick="closeLightbox()">
     <img id="lightboxImg" style="max-width:92%; max-height:92%; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,0.5);">
   </div>
 
@@ -1354,11 +1407,41 @@
       document.getElementById('lightboxImg').src = src;
       const lb = document.getElementById('lightbox');
       lb.style.display = 'flex';
+      setTimeout(() => lb.style.opacity = '1', 10);
     }
     function closeLightbox() {
-      document.getElementById('lightbox').style.display = 'none';
+      const lb = document.getElementById('lightbox');
+      lb.style.opacity = '0';
+      setTimeout(() => lb.style.display = 'none', 300);
     }
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+    let startX = 0;
+    document.getElementById('lightbox').addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX;
+    });
+    document.getElementById('lightbox').addEventListener('touchend', e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) {
+        const imgs = Array.from(document.querySelectorAll('#galerie img'));
+        const current = document.getElementById('lightboxImg').src;
+        const idx = imgs.findIndex(img => current.includes(img.src.split('/').pop()));
+        if (diff > 0 && idx < imgs.length - 1) openLightbox(imgs[idx + 1].src);
+        if (diff < 0 && idx > 0) openLightbox(imgs[idx - 1].src);
+      }
+    });
+  </script>
+  <script>
+    let pressTimer;
+    const footerLogo = document.getElementById('footerLogo');
+    if (footerLogo) {
+      footerLogo.addEventListener('mousedown', () => {
+        pressTimer = setTimeout(() => { document.getElementById('magicHint').style.display = 'block'; }, 800);
+      });
+      footerLogo.addEventListener('mouseup', () => clearTimeout(pressTimer));
+      footerLogo.addEventListener('touchstart', () => {
+        pressTimer = setTimeout(() => { document.getElementById('magicHint').style.display = 'block'; }, 800);
+      });
+      footerLogo.addEventListener('touchend', () => clearTimeout(pressTimer));
+    }
   </script>
   <script src="https://www.magicwebfx.com/u/mwfx.js"></script>
 </body>
