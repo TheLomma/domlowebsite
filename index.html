@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://www.dominiklohmar.de/" />
   <meta property="og:title" content="Dominik Lohmar – Zauberer & Mentalist" />
   <meta property="og:description" content="Zauberer und Mentalist für Hochzeiten und Firmenfeiern – nahbar und mit Momenten, die bleiben." />
-  <meta property="og:image" content="https://www.dominiklohmar.de/og-image.jpg" />
+  <meta property="og:image" content="./profil-karten.jpg" />
   <meta property="og:locale" content="de_DE" />
   <meta property="og:site_name" content="Dominik Lohmar" />
 
@@ -876,6 +876,7 @@
       }
       .ablauf-grid {
         grid-template-columns: 1fr !important;
+        gap: 1.5rem;
       }
       nav, section, footer { padding-left: 1rem; padding-right: 1rem; }
     }
@@ -966,7 +967,7 @@
 
     <div class="about-text fade-in">
       <p class="eyebrow">Über Dominik Lohmar</p>
-      <h2>Magie, die nahbar bleibt</h2>
+      <h2>Magie, die zu deinem Abend passt</h2>
       <p>
         Ich mache Magie, die nicht laut und übertrieben wirkt. Stattdessen entstehen kurze, überraschende Momente direkt bei den Gästen – oft so, dass die ganze Runde einen Moment still wird.
       </p>
@@ -1004,7 +1005,7 @@
       <div class="angebot-card fade-in" style="border-color: var(--accent);">
         <span class="card-tag">Beliebt</span>
         <h3 class="card-title">Close-Up Magic</h3>
-        <p class="card-desc">Magie direkt vor den Augen der Gäste – ideal beim Empfang, am Tisch oder zwischendurch in lockeren Gesprächsrunden.</p>
+        <p class="card-desc">Ich gehe von Gast zu Gast – kurze Momente, die überraschen und die Stimmung auflockern.</p>
         <p style="margin-top:0.6rem;font-size:0.85rem;color:var(--muted);"><strong>Ideal für:</strong> Empfang & Dinner</p>
         <ul class="card-list">
           <li>Direkt am Tisch oder mitten im Publikum</li>
@@ -1080,7 +1081,7 @@
       <div class="angebot-card fade-in">
         <div style="font-size:0.9rem;color:var(--accent);font-weight:600;margin-bottom:0.4rem;">3</div>
         <h3 class="card-title">Auftritt</h3>
-        <p class="card-desc">Ich komme vorbereitet und sorge dafür, dass die Gäste etwas haben, das sie noch lange erzählen.</p>
+        <p class="card-desc">Ich komme vorbereitet. Die Gäste haben etwas, worüber sie noch Tage später sprechen.</p>
       </div>
     </div>
   </section>
@@ -1151,11 +1152,11 @@
         <div class="form-submit">
           <button type="submit" class="btn-primary">Anfragen</button>
         </div>
-        <p class="form-note">Pflichtfelder: E-Mail und Nachricht. Ich antworte persönlich.</p>
+        <p class="form-note">Pflichtfelder: E-Mail und Nachricht. Nach dem Absenden öffnet sich dein Mailprogramm – ich melde mich dann persönlich.</p>
       </form>
 
       <div style="text-align:center; margin-top:2.5rem;">
-        <a href="https://magischelinks.de/dominik" target="_blank" rel="noopener" class="btn-secondary">weitere Infos gibt es hier</a>
+        <a href="https://magischelinks.de/dominik" target="_blank" rel="noopener" class="btn-primary" style="display:inline-block; text-decoration:none;">weitere Infos gibt es hier</a>
       </div>
 
       <div class="contact-info">
@@ -1178,7 +1179,7 @@
     </div>
   </section>
 
-  <section style="padding: 2rem 1.5rem 1rem; text-align: center;">
+  <section style="padding: 4rem 1.5rem 2rem; text-align: center;">
     <button onclick="document.getElementById('mwfxBox').style.display = document.getElementById('mwfxBox').style.display === 'none' ? 'block' : 'none';" class="btn-primary" style="border:none; cursor:pointer;">
       Vorhersage ansehen
     </button>
@@ -1189,7 +1190,7 @@
 
   <footer>
     <div class="footer-logo"><img src="./logo.png" alt="Dominik Lohmar" style="height: 28px; width: auto; filter: brightness(0) invert(1);"></div>
-    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V2.3</span></p>
+    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf <span id="footer-phone" style="font-size:0.75rem;opacity:0.7;margin-left:0.5rem;"></span> <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V2.4</span></p>
     <div class="footer-links">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
@@ -1214,11 +1215,13 @@
     function updateThemeIcon() {
       themeToggle.textContent = body.classList.contains('dark-mode') ? '☀️' : '🌙';
       const logo = document.getElementById('navLogo');
+      const heroLogo = document.querySelector('.hero-content img');
       const mobileLogo = document.querySelector('.mobile-menu-inner img');
       const filter = body.classList.contains('dark-mode')
         ? 'brightness(0) invert(1)'
         : 'brightness(0) saturate(100%) invert(18%) sepia(30%) saturate(1500%) hue-rotate(170deg) brightness(90%)';
       if (logo) logo.style.filter = filter;
+      if (heroLogo) heroLogo.style.filter = filter;
       if (mobileLogo) mobileLogo.style.filter = filter;
     }
 
@@ -1327,8 +1330,12 @@
       const number = parts.join(' ');
       const tel = '+49' + parts.join('');
       const el = document.getElementById('phone-contact');
+      const footerEl = document.getElementById('footer-phone');
       if (el) {
         el.innerHTML = '<a href="tel:' + tel + '">' + number + '</a>';
+      }
+      if (footerEl) {
+        footerEl.innerHTML = '<a href="tel:' + tel + '" style="color:inherit;text-decoration:none;">' + number + '</a>';
       }
     })();
   </script>
