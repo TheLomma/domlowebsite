@@ -98,6 +98,11 @@
 
     html { scroll-behavior: smooth; }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: 'Open Sans', sans-serif;
       background: var(--bg);
@@ -109,6 +114,11 @@
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
 
     a { color: inherit; }
 
@@ -860,6 +870,12 @@
     }
 
     @media (max-width: 768px) {
+      .hero-content img {
+        height: 80px !important;
+        max-width: 90vw;
+      }
+      nav, section, footer { padding-left: 1rem; padding-right: 1rem; }
+    }
       nav { padding: 0.9rem 1.2rem; }
       section { padding: 4.5rem 1.2rem; }
       footer { padding: 1.8rem 1.2rem 2.2rem; flex-direction: column; text-align: center; }
@@ -1165,7 +1181,7 @@
 
   <footer>
     <div class="footer-logo"><img src="./logo.png" alt="Dominik Lohmar" style="height: 28px; width: auto; filter: brightness(0) invert(1);"></div>
-    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V2.1</span></p>
+    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V2.2</span></p>
     <div class="footer-links">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
