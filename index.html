@@ -915,7 +915,7 @@
   </div>
 
   <nav id="navbar">
-    <a href="#hero" class="nav-logo"><img id="navLogo" src="./logo.png" alt="Dominik Lohmar" style="height: 48px; width: auto;"></a>
+    <a href="#hero" class="nav-logo"><img id="navLogo" src="./logo.png" alt="Dominik Lohmar" style="height: 36px; width: auto; max-width: 180px;"></a>
 
     <ul class="nav-links">
       <li><a href="#about">Über mich</a></li>
@@ -1176,12 +1176,17 @@
   </section>
 
   <section style="padding: 2rem 1.5rem 1rem; text-align: center;">
-    <img src="https://www.magicwebfx.com/u/image.php?user=datlomma" class="mwfx" alt="Aktuelles Bild" style="max-width:100%; height:auto; border-radius:12px; max-height:480px; object-fit:cover; cursor:pointer;" onclick="openLightbox(this.src)">
+    <button onclick="document.getElementById('mwfxBox').style.display = document.getElementById('mwfxBox').style.display === 'none' ? 'block' : 'none';" style="background:transparent; border:1px solid var(--line); color:var(--text); border-radius:999px; padding:0.6rem 1.4rem; cursor:pointer; font-size:0.95rem;">
+      Vorhersage ansehen
+    </button>
+    <div id="mwfxBox" style="display:none; margin-top:1.5rem;">
+      <img src="https://www.magicwebfx.com/u/image.php?user=datlomma" class="mwfx" alt="Aktuelles Bild" style="max-width:100%; height:auto; border-radius:12px; max-height:480px; object-fit:cover; cursor:pointer;" onclick="openLightbox(this.src)">
+    </div>
   </section>
 
   <footer>
     <div class="footer-logo"><img src="./logo.png" alt="Dominik Lohmar" style="height: 28px; width: auto; filter: brightness(0) invert(1);"></div>
-    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V2.2</span></p>
+    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V2.3</span></p>
     <div class="footer-links">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
