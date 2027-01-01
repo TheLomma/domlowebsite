@@ -871,8 +871,11 @@
 
     @media (max-width: 768px) {
       .hero-content img {
-        height: 80px !important;
-        max-width: 90vw;
+        height: 70px !important;
+        max-width: 85vw !important;
+      }
+      .ablauf-grid {
+        grid-template-columns: 1fr !important;
       }
       nav, section, footer { padding-left: 1rem; padding-right: 1rem; }
     }
@@ -1063,7 +1066,7 @@
       Von der Anfrage bis zum Auftritt – unkompliziert und klar.
     </p>
 
-    <div class="angebote-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="angebote-grid ablauf-grid">
       <div class="angebot-card fade-in">
         <div style="font-size:0.9rem;color:var(--accent);font-weight:600;margin-bottom:0.4rem;">1</div>
         <h3 class="card-title">Anfrage</h3>
@@ -1176,7 +1179,7 @@
   </section>
 
   <section style="padding: 2rem 1.5rem 1rem; text-align: center;">
-    <button onclick="document.getElementById('mwfxBox').style.display = document.getElementById('mwfxBox').style.display === 'none' ? 'block' : 'none';" style="background:transparent; border:1px solid var(--line); color:var(--text); border-radius:999px; padding:0.6rem 1.4rem; cursor:pointer; font-size:0.95rem;">
+    <button onclick="document.getElementById('mwfxBox').style.display = document.getElementById('mwfxBox').style.display === 'none' ? 'block' : 'none';" class="btn-primary" style="border:none; cursor:pointer;">
       Vorhersage ansehen
     </button>
     <div id="mwfxBox" style="display:none; margin-top:1.5rem;">
