@@ -16,6 +16,8 @@
   <meta property="og:title" content="Dominik Lohmar – Zauberer & Mentalist" />
   <meta property="og:description" content="Zauberer und Mentalist für Hochzeiten und Firmenfeiern – nahbar und mit Momenten, die bleiben." />
   <meta property="og:image" content="./profil-karten.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="de_DE" />
   <meta property="og:site_name" content="Dominik Lohmar" />
 
@@ -245,6 +247,13 @@
     .mobile-menu.open { display: block; }
 
     .mobile-menu-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.4rem;
+      padding: 2.5rem 1rem;
+    }
       display: flex;
       flex-direction: column;
       gap: 1rem;
@@ -816,6 +825,18 @@
     }
 
     .footer-logo {
+      position: relative;
+      overflow: hidden;
+    }
+    .footer-logo::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transition: left 0.6s ease;
+    }
+    .footer-logo:hover::after { left: 120%; }
       font-family: 'Montserrat', sans-serif;
       font-size: 1.15rem;
     }
@@ -986,7 +1007,8 @@
     <div class="hero-particles" id="particles"></div>
     <div class="hero-lines"></div>
     <div class="hero-content">
-      <img src="./logo.png" alt="Dominik Lohmar" style="display: block; width: min(280px, 70vw); height: auto; margin: 0 auto 1.6rem; filter: brightness(0) saturate(100%) invert(18%) sepia(30%) saturate(1500%) hue-rotate(170deg) brightness(90%);">
+      <img src="./logo.png" alt="Dominik Lohmar" id="heroLogo" style="display: block; width: min(340px, 78vw); height: auto; margin: 0 auto 1.6rem; filter: brightness(0) saturate(100%) invert(18%) sepia(30%) saturate(1500%) hue-rotate(170deg) brightness(90%); cursor: pointer;">
+      <p id="heroHint" style="display:none; font-size:0.85rem; color:var(--muted); margin-top:-0.8rem; margin-bottom:1rem;">Manchmal reicht ein Blick.</p>
       <p class="hero-sub">
         Magie und Mentalismus für Events, die in Erinnerung bleiben.
       </p>
@@ -1112,17 +1134,17 @@
 
     <div class="angebote-grid ablauf-grid">
       <div class="angebot-card fade-in">
-        <div style="font-size:1.4rem;color:var(--accent);font-weight:700;margin-bottom:0.6rem;">1</div>
+        <div style="font-size:1.4rem;color:var(--accent);font-weight:700;margin-bottom:0.6rem; background: linear-gradient(135deg, transparent 40%, var(--accent-soft) 40% 60%, transparent 60%); background-size: 8px 8px; padding: 0.3rem 0.6rem; border-radius: 6px; display: inline-block;">1</div>
         <h3 class="card-title">Anfrage</h3>
         <p class="card-desc">Du schreibst mir kurz, was geplant ist. Ich melde mich dann persönlich und wir schauen, was am besten passt.</p>
       </div>
       <div class="angebot-card fade-in">
-        <div style="font-size:1.4rem;color:var(--accent);font-weight:700;margin-bottom:0.6rem;">2</div>
+        <div style="font-size:1.4rem;color:var(--accent);font-weight:700;margin-bottom:0.6rem; background: linear-gradient(135deg, transparent 40%, var(--accent-soft) 40% 60%, transparent 60%); background-size: 8px 8px; padding: 0.3rem 0.6rem; border-radius: 6px; display: inline-block;">2</div>
         <h3 class="card-title">Abstimmung</h3>
         <p class="card-desc">Wir klären gemeinsam Format, Zeit und was vor Ort gebraucht wird. Meist reicht ein kurzer Austausch.</p>
       </div>
       <div class="angebot-card fade-in">
-        <div style="font-size:1.4rem;color:var(--accent);font-weight:700;margin-bottom:0.6rem;">3</div>
+        <div style="font-size:1.4rem;color:var(--accent);font-weight:700;margin-bottom:0.6rem; background: linear-gradient(135deg, transparent 40%, var(--accent-soft) 40% 60%, transparent 60%); background-size: 8px 8px; padding: 0.3rem 0.6rem; border-radius: 6px; display: inline-block;">3</div>
         <h3 class="card-title">Auftritt</h3>
         <p class="card-desc">Ich komme vorbereitet. Die Gäste haben etwas, worüber sie noch Tage später sprechen.</p>
       </div>
@@ -1223,17 +1245,17 @@
   </section>
 
   <section style="padding: 4rem 1.5rem 2rem; text-align: center;">
-    <button onclick="document.getElementById('mwfxBox').style.display = document.getElementById('mwfxBox').style.display === 'none' ? 'block' : 'none';" style="background:transparent; border:1px solid var(--line); color:var(--text); border-radius:999px; padding:0.5rem 1.2rem; cursor:pointer; font-size:0.9rem;">
+    <button onclick="revealPrediction()" style="background:transparent; border:1px solid var(--line); color:var(--text); border-radius:999px; padding:0.5rem 1.2rem; cursor:pointer; font-size:0.9rem;">
       Vorhersage ansehen
     </button>
-    <div id="mwfxBox" style="display:none; margin-top:1.5rem;">
+    <div id="mwfxBox" style="display:none; margin-top:1.5rem; transform: rotateY(90deg); transition: transform 0.6s ease;">
       <img src="https://www.magicwebfx.com/u/image.php?user=datlomma" class="mwfx" alt="Aktuelles Bild" style="max-width:100%; height:auto; border-radius:12px; max-height:480px; object-fit:cover; cursor:pointer;" onclick="openLightbox(this.src)">
     </div>
   </section>
 
   <footer>
     <div class="footer-logo"><img src="./logo.png" alt="Dominik Lohmar" style="height: 28px; width: auto; filter: brightness(0) invert(1);"></div>
-    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf <span id="footer-phone" style="font-size:0.75rem;opacity:0.7;margin-left:0.5rem;"></span> <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V3.0</span></p>
+    <p class="footer-copy">© 2026 Dominik Lohmar – Zauberer & Mentalist · Düsseldorf <span id="footer-phone" style="font-size:0.75rem;opacity:0.7;margin-left:0.5rem;"></span> <span style="font-size:0.75rem;opacity:0.6;margin-left:0.4rem;">V3.2</span></p>
     <div class="footer-links">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
@@ -1261,7 +1283,7 @@
       const heroLogo = document.querySelector('.hero-content img');
       const mobileLogo = document.querySelector('.mobile-menu-inner img');
       const filter = body.classList.contains('dark-mode')
-        ? 'brightness(0) invert(1)'
+        ? 'brightness(0) invert(1) opacity(0.92)'
         : 'brightness(0) saturate(100%) invert(18%) sepia(30%) saturate(1500%) hue-rotate(170deg) brightness(90%)';
       if (logo) logo.style.filter = filter;
       if (heroLogo) heroLogo.style.filter = filter;
@@ -1407,6 +1429,25 @@
       const lb = document.getElementById('lightbox');
       lb.style.display = 'flex';
       setTimeout(() => lb.style.opacity = '1', 10);
+    }
+
+    function revealPrediction() {
+      const box = document.getElementById('mwfxBox');
+      box.style.display = 'block';
+      setTimeout(() => { box.style.transform = 'rotateY(0deg)'; }, 50);
+    }
+
+    let heroTimer;
+    const heroLogo = document.getElementById('heroLogo');
+    if (heroLogo) {
+      heroLogo.addEventListener('mousedown', () => {
+        heroTimer = setTimeout(() => { document.getElementById('heroHint').style.display = 'block'; }, 900);
+      });
+      heroLogo.addEventListener('mouseup', () => clearTimeout(heroTimer));
+      heroLogo.addEventListener('touchstart', () => {
+        heroTimer = setTimeout(() => { document.getElementById('heroHint').style.display = 'block'; }, 900);
+      });
+      heroLogo.addEventListener('touchend', () => clearTimeout(heroTimer));
     }
     function closeLightbox() {
       const lb = document.getElementById('lightbox');
